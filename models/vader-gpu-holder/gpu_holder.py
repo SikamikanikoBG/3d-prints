@@ -20,7 +20,7 @@ CARD_T = 57.8    # дебелина (по Y: вентилатори -> backplate
 CLR    = 1.0     # хлабина от всяка страна (запълва се с 1 мм гумени/EVA подложки)
 GAP_Y  = 140.0   # свободно място: предни вентилатори -> краищата на другите карти
 AIR_FRONT = 65.0 # въздух между предните вентилатори и вентилаторите на картата (картата е дръпната назад за по-къс riser)
-IO_UP = True     # I/O скобата е ГОРЕ -> PCIe пиновете са високо, на нивото на S5
+IO_UP = True     # (в генератора) I/O скобата е горе; монтирано обърнато -> в кутията I/O е ДОЛУ, пиновете при процепите z 83-172
 WALL   = 3.0     # стени на обувката/капака (v2: 4 -> 3, PETG)
 FAN_EXTRA = 4.0  # v2: още 4 мм откъм вентилаторите на картата (един вентилатор опираше)
 SPINE  = 8.0     # дебелина на гръбнака (до тавата)
@@ -31,6 +31,7 @@ SPLIT_Z = 175.0  # къде се разделя гръбнакът на 2 час
 LAP    = 35.0    # дължина на полу-припокриването при разделянето (v4: 20 -> 35, 2 реда винтове M3 с гайки)
 M3 = 3.4
 SLOT_W = 4.5
+TOP_SLACK = 3.0  # v5.5: свободно място над картата
 FLANGE = 10.0    # v2: фланците на гръбнака 14 -> 10 мм
 LIP_H = 10.0     # v4: ръб откъм стъклото в двата края
 SHOE_FEET = True # v4: в piece_top се изключва (там крачетата са горе и не служат)
@@ -46,7 +47,7 @@ Y_IN0, Y_IN1 = -CLR - FAN_EXTRA, CARD_T + CLR
 Y0, Y1  = Y_IN0 - WALL, Y_IN1 + WALL
 Z_FLOOR = FLOOR_Z0 + FLOOR_T      # картата стъпва тук
 Z_CARD_TOP = Z_FLOOR + CARD_L
-Z_CAP0  = Z_CARD_TOP + CLR
+Z_CAP0  = Z_CARD_TOP + CLR + TOP_SLACK   # v5.5: +3 мм над картата (подложка 1 мм, допуск на дължината)
 Z_TOP   = Z_CAP0 + FLOOR_T
 
 
@@ -73,6 +74,13 @@ def slot(axis, p0, p1, w, length):
         c = cyl(axis, list(p0 + (p1 - p0) * t), w / 2, length)
         m = c if m is None else m + c
     return m
+
+
+def teardrop_x(c, r, length, up=1):
+    """Хоризонтален отвор по X с форма на капка (45 град. връх към +Z при up=1) -> печата се без надвес."""
+    h = cyl('x', c, r, length)
+    tip = box(c[0] - length / 2, c[0] + length / 2, c[1] - 0.01, c[1] + 0.01, c[2] + up * r * 1.414 - 0.01, c[2] + up * r * 1.414 + 0.01)
+    return (h + tip).hull()
 
 
 def to_trimesh(m):
@@ -154,7 +162,7 @@ def part_lower():
         m -= box(SPINE - 0.01, SPINE + FLANGE + 0.5, Y_IN1 - 0.5, Y1 + 1, 136, 172)
     for yy in (Y0 + 8, (Y0 + Y1) / 2, Y1 - 8):
         for zz in (SPLIT_Z - LAP * 0.25, SPLIT_Z - LAP * 0.75):
-            m -= cyl('x', [SPINE / 2, yy, zz], M3 / 2, 30)
+            m -= (teardrop_x([SPINE / 2, yy, zz - 3], M3 / 2, 30, +1) + teardrop_x([SPINE / 2, yy, zz + 3], M3 / 2, 30, +1)).hull()   # v5.5: продълговат +-3 мм, капка
     return m
 
 
@@ -173,7 +181,7 @@ def part_upper():
         m -= box(-1, SPINE + 1, Y_IN0 + 6, Y_IN1 - 6, SPLIT_Z + 20, Z_CAP0 - GRIP - 15)
     for yy in (Y0 + 8, (Y0 + Y1) / 2, Y1 - 8):
         for zz in (SPLIT_Z - LAP * 0.25, SPLIT_Z - LAP * 0.75):
-            m -= cyl('x', [SPINE / 2, yy, zz], M3 / 2, 30)
+            m -= teardrop_x([SPINE / 2, yy, zz], M3 / 2, 30, -1)    # тази част се обръща -> върхът е надолу тук
     return m
 
 
@@ -351,7 +359,12 @@ RAIL_JOIN = 25.0   # v4: шип от долната планка влиза в �
 def rail_joint():
     """В координатите на сглобката: шипове (долна част), гнезда + втулки (горна част)."""
     zs = Z_TOP + BASE_H - SPLIT_Z           # тук свършва долната планка
-    tongues = box(X_END - 3, X_END, Y0 - RET, Y0, zs - 1, zs + RAIL_JOIN) + box(X_END - 3, X_END, Y1, Y1 + 5, zs - 1, zs + RAIL_JOIN)
+    # v5.5: 0.3 мм хлабина към вътрешната стена на гнездото и скосен връх (влиза сам)
+    def tongue(x0, x1, y0, y1):
+        body = box(x0, x1, y0, y1, zs - 1, zs + RAIL_JOIN - 3)
+        tip = box(x0 + 0.8, x1 - 0.8, y0 + 0.8, y1 - 0.8, zs + RAIL_JOIN - 0.01, zs + RAIL_JOIN)
+        return body + (box(x0, x1, y0, y1, zs + RAIL_JOIN - 3.01, zs + RAIL_JOIN - 3) + tip).hull()
+    tongues = tongue(X_END - 3, X_END, Y0 - RET, Y0 - 0.3) + tongue(X_END - 3, X_END, Y1 + 0.3, Y1 + 5)
     # v5.3: втулките завършват с 45 град. скос към реброто (иначе в печата започват във въздуха)
     def sleeve(ya, yb, ra, rb):
         top = zs + RAIL_JOIN + 3
@@ -391,10 +404,11 @@ def piece_bottom():
     # v5.3: основата е плътна (принтерът я пълни с пълнеж), пълно дъно на плочата -> добро захващане, без мостове
     base -= box(SPINE + 12, X_IN1 - 10, Y0 + 14, Y1 - 14, -1, BASE_H + 1)
     # v4: продълговати отвори за винт към пода (гнездо за главата отгоре, 8 мм материал под главата)
-    for yy in (b0 + 6, b1 - 6):
+    # v5.4: в разширената (скосена) част на основата, извън стойката отгоре -> винтът се слага отгоре
+    for yy in (f0 + 7, f1 - 7):
         for xx in (25, X_END - 25):
-            base -= slot('z', [xx - 8, yy, 4], [xx + 8, yy, 4], SLOT_W, 12)
-            base -= slot('z', [xx - 8, yy, BASE_H], [xx + 8, yy, BASE_H], 9.0, 2 * (BASE_H - 8))
+            base -= slot('z', [xx - 8, yy, 0], [xx + 8, yy, 0], SLOT_W, 30)          # за винта
+            base -= slot('z', [xx - 8, yy, 6 + 40], [xx + 8, yy, 6 + 40], 9.0, 80)    # за главата, 6 мм материал под нея
     upper = part_upper() + back_rail(SPLIT_Z, Z_TOP)
     t, _, _ = rail_joint()
     return base + flip(upper) + t

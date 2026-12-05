@@ -22,7 +22,9 @@ How it holds the card:
 - the spine (motherboard-tray side) plus an L-profile rail on each side of the card at the glass edge: 3 corners along the whole length;
 - 5 mm clearance on the fan side (a fan was rubbing with 1 mm), 1 mm on the backplate side;
 - a 10 mm lip on the glass side at both ends, so the card cannot slide out towards the glass;
-- the two parts join with a 35 mm lap and 6x M3 (2 rows, bolts with nuts); the rails join with a tongue that drops into a sleeve;
+- the two parts join with a 35 mm lap (6x M3 holes, slotted ±3 mm in the top part) and the rails with a tongue that drops into a sleeve:
+  the top part is located in X and Y by the joint and held down by gravity, so the bolts are optional (fit them if you assemble the holder outside the case);
+- 3 mm free above the card (room for a 1 mm pad under it and for a slightly longer card);
 - 4 slots in the base for floor screws (head pockets from the top).
 
 ## Print
@@ -30,11 +32,22 @@ How it holds the card:
 `bambu/vader_one_plate_P2S_PETG.3mf`: all three parts on one P2S plate, sliced.
 
 - Bambu PETG HF, 0.24 mm layers, 3 walls, 12 % gyroid, tree supports (auto), 5 mm outer brim, Textured PEI.
-- About **391 g** and **9 h 30 min**.
+- About **384 g** and **9 h 10 min**.
 - Bottom part prints as installed (base on the bed); the top part prints shoe-down with an 11 mm solid footing.
-- The sliced G-code passed `skills/print-design/scripts/check_gcode.py`: nothing starts in the air; the only remaining spot is the top of a horizontal M3 hole.
+- The sliced G-code passed `skills/print-design/scripts/check_gcode.py`: nothing starts in the air; the only flagged spots are 1 mm slivers (7-9 mm²) next to the horizontal M3 bolt holes.
+- Passed the geometry gates (bed fit, floating starts, joint locates in X/Y, card clearances, top part can be lowered straight on, tip-over ~16° with the card) and an independent review.
 
 Hardware: 6x M3 x 25 + nuts (lap joint), M3 screws for the riser board, 1-2 screws for the strap, optional 4 floor screws (M4).
+
+## Assembly order
+
+1. Plug the card into the riser first.
+2. Lower card + riser together straight down into the bottom part (the glass-side lip blocks sliding it in sideways).
+3. Screw the riser board to the 3 vertical slots from the tray side.
+4. Lower the top part straight down onto the card: the rail tongues drop into the sleeves.
+5. Optional: lap bolts M3 + nuts (only reachable with the holder outside the case); floor screws in the 4 slots of the base
+   (the rear ones sit next to the other GPUs, so check screwdriver access); the strap.
+6. Optional: a 3-4 mm EVA/rubber pad on the fan-side grip walls at the card ends, so the card cannot lean 5 mm toward the front fans.
 
 ## Before you print, check on your own case
 
