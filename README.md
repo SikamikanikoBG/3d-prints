@@ -32,6 +32,11 @@ Each model README lists its own process settings.
 - [`check_gcode.py`](skills/print-design/scripts/check_gcode.py): reads the sliced G-code layer by layer and reports extrusion that has nothing
   under it (the cause of "spaghetti"): floating starts, cantilevered "bridges", long bridges. Run it before you print.
 
+- [`model_checks.py`](skills/print-design/scripts/model_checks.py): geometry gates - fits the bed, nothing starts in the air,
+  joints locate (no rattle), the assembly does not tip over.
+- [`fit_coupon.py`](skills/print-design/scripts/fit_coupon.py): 12 g / 30 min clearance test (holes and slots 0.1-0.5 mm) to print before anything that must fit.
+- [`preview.py`](skills/print-design/scripts/preview.py): six-view PNG of parts or an assembly.
+
 ```
 uv run python skills/print-design/scripts/bambu_slice.py models/footrest/bambu/footrest_both_P2S_PETG.3mf out --set wall_loops=2
 uv run --with numpy --with scipy python skills/print-design/scripts/check_gcode.py out/footrest_both_P2S_PETG_sliced.3mf 1
@@ -43,7 +48,11 @@ Generators need: `uv run --with manifold3d --with trimesh --with numpy --with ne
 
 [`skills/print-design`](skills/print-design/SKILL.md) is the workflow these models were made with (requirements ->
 picture -> parametric model -> joints -> printability -> slice -> G-code check -> review -> one-plate project), including the
-lessons from the prints that failed. Copy the folder to `~/.claude/skills/` to use it.
+lessons from the prints that failed, plus references for the P2S and PETG (clearances, recipes), structural and
+joint rules, and a prompt for an independent design review. It was enriched with ideas from public CAD skills
+([flowful-ai/cad-skill](https://github.com/flowful-ai/cad-skill), [gAmUssA/cadquery-skills](https://github.com/gAmUssA/cadquery-skills),
+[earthtojake/text-to-cad](https://github.com/earthtojake/text-to-cad), [JonFermin/cadsmith](https://github.com/JonFermin/cadsmith)).
+Copy the folder to `~/.claude/skills/` to use it.
 
 ## License
 
