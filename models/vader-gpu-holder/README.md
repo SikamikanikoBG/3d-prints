@@ -37,6 +37,13 @@ How it holds the card:
 - The sliced G-code passed `skills/print-design/scripts/check_gcode.py`: nothing starts in the air; the only flagged spots are 1 mm slivers (7-9 mm²) next to the horizontal M3 bolt holes.
 - Passed the geometry gates (bed fit, floating starts, joint locates in X/Y, card clearances, top part can be lowered straight on, tip-over ~16° with the card) and an independent review.
 
+### Lighter option: bottom part only
+
+`bambu/vader_bottom_only_P2S_PETG.3mf` (or `stl/vader_bottom_only_plate.stl`): only the base + lower part and the strap,
+2 walls, 10 % gyroid: **186 g, 5 h 35 min** (half the material, ~40 % faster). The card is then held like on a normal
+vertical mount: by the bottom grip, the front/back rails up to ~23 cm and the riser; its top ~12 cm is free. Fine in a case that
+stays put. If the card wobbles, print the top part later (~145 g, ~3 h 40 min): the rail tongues are already on the bottom part.
+
 Hardware: 6x M3 x 25 + nuts (lap joint), M3 screws for the riser board, 1-2 screws for the strap, optional 4 floor screws (M4).
 
 ## Assembly order
