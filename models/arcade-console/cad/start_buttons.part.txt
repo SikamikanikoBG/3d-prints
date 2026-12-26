@@ -1,0 +1,19 @@
+partdown 3
+part "Start and credit buttons" {
+  material "ABS"
+  color "#f0652f"
+  bought
+  designation "4 arcade buttons, 28 mm, from the kit"
+  // rough: guessed depth of a clip-in button with its wires
+  param below = 40 mm in 20..50 mm "Depth below the panel"
+  let at = [[-16.5 mm, 58 mm], [16.5 mm, 58 mm], [-16.5 mm, 96 mm], [16.5 mm, 96 mm]]
+  sketch collar_plan on xy { collar = repeat(circle(d: 31 mm), at: at) }
+  collars = extrude(collar_plan, 2.5 mm)
+  soft = fillet(edges(collars.end, collars.sides), 1.2 mm)
+  sketch cap_plan on xy(2.5 mm) { caps = repeat(circle(d: 22 mm), at: at) }
+  caps = extrude(cap_plan, 3 mm)
+  cap_soft = fillet(edges(caps.end, caps.sides), 1.2 mm)
+  sketch body_plan on xy { bodies = repeat(circle(d: 27.4 mm), at: at) }
+  bodies = extrude(body_plan, below, down: true)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,22 @@
+partdown 3
+part "Joystick fork" {
+  material "PETG"
+  color "#e8703a"
+  made by print(walls: 4, infill: 40)
+  use f = part("front.part")
+  let a = f.plate_l / 2
+  let zp = f.height - f.deck - f.plate_t
+  // Lower it if the joystick rattles
+  param play = 0.1 mm in -0.2..0.4 mm "Joystick play"
+  // Origin is on the joystick's axis, at the height of the body's floor
+  sketch side_view on yz(-22 mm) {
+    front_arm = polygon([[-a - 3.1 mm, zp - play], [-a - 4.9 mm, zp - 1.8 mm - play], [-a - 4.9 mm, zp - 2.05 mm], [-a - 0.25 mm, zp - 6.7 mm], [-35 mm, zp - 6.7 mm], [-35 mm, zp - play]])
+    both = front_arm + mirror(front_arm, across: y)
+  }
+  arms = extrude(side_view, 68 mm)
+  // Reaches the buttons, which then keep it from sliding out
+  sketch bridge_plan on xy(zp - 6.7 mm) { bridge = rect(17.8 mm, 2 * a + 9 mm, center: [45.1 mm, 0]) - rect(9 mm, 48 mm, center: [50 mm, 0]) }
+  bridge = extrude(bridge_plan, 6.7 mm - play)
+  frame at = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(bridge.bottom, at: [0, 0])
+}

@@ -1,0 +1,25 @@
+partdown 3
+part "Laptop" {
+  material "ABS"
+  color "#2b2d31"
+  bought
+  designation "Acer TravelMate 2300, 15.4 inch"
+  mass 2.8 kg
+  // rough: outline from published sizes, not measured
+  param width = 364 mm in 330..400 mm "Laptop width"
+  param depth = 279 mm in 240..300 mm "Laptop depth"
+  param base_h = 28 mm in 20..40 mm "Base height"
+  param lean = 20 deg in 5..35 deg "Screen lean"
+  let c = cos(lean)
+  let s = sin(lean)
+  // The half with the keyboard
+  sketch base_plan on xy { outline = rect(width, depth, center: [0, depth / 2], corner: 10 mm) }
+  base = extrude(base_plan, base_h)
+  sketch keys_plan on base.top { keys = repeat(rect(17 mm, 14 mm, corner: 2 mm), at: grid(center: [0, 170 mm], count: [15, 5], step: [20 mm, 18 mm])) }
+  keys = extrude(keys_plan, 2 mm)
+  // The lid, opened up
+  frame lid_front = place(origin: [0, depth - 7 mm, base_h + 2 mm], z: [0, -c, s], x: [1, 0, 0])
+  sketch lid_plan on lid_front { outline = rect(width, 262 mm, center: [0, 127 mm], corner: 10 mm) }
+  lid = extrude(lid_plan, 12 mm, down: true)
+  frame base_seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,193 @@
+{
+ "title": "Try it",
+ "about": "Play hard, then lift a cover to reach the keyboard",
+ "show": "world",
+ "format": "4.159",
+ "physics": 8,
+ "result": "simulated",
+ "place": "desk",
+ "design": {
+  "hollow": [
+   "front_left",
+   "front_right",
+   "middle",
+   "side_left",
+   "side_right",
+   "hood_left",
+   "hood_right"
+  ]
+ },
+ "grips": {
+  "cover_left": {
+   "kind": "edge",
+   "at": [
+    "-90 mm",
+    "372 mm",
+    "77 mm"
+   ],
+   "from": [
+    0,
+    1,
+    0
+   ],
+   "thumb": [
+    0,
+    0,
+    1
+   ]
+  },
+  "cover_right": {
+   "kind": "edge",
+   "at": [
+    "90 mm",
+    "372 mm",
+    "77 mm"
+   ],
+   "from": [
+    0,
+    1,
+    0
+   ],
+   "thumb": [
+    0,
+    0,
+    1
+   ]
+  }
+ },
+ "camera": {
+  "from": [
+   "25 deg",
+   "16 deg"
+  ],
+  "at": [
+   0,
+   "200 mm",
+   "130 mm"
+  ],
+  "span": "900 mm"
+ },
+ "scenes": [
+  {
+   "title": "Hard play",
+   "duration": "6 s",
+   "expect": [
+    "design stays upright",
+    "travel of design under 1 cm"
+   ],
+   "inputs": [
+    "550 mm <= front_left.width <= 570 mm"
+   ],
+   "steps": [
+    {
+     "t": "0.5 s",
+     "for": "0.7 s",
+     "push": [
+      "ball_left",
+      0,
+      0,
+      "50 mm"
+     ],
+     "force": [
+      0,
+      "-20 N",
+      0
+     ],
+     "button": "Pull player 1"
+    },
+    {
+     "t": "1.8 s",
+     "for": "0.7 s",
+     "push": [
+      "ball_right",
+      0,
+      0,
+      "50 mm"
+     ],
+     "force": [
+      "20 N",
+      0,
+      0
+     ],
+     "button": "Push player 2"
+    },
+    {
+     "t": "3.2 s",
+     "for": "0.4 s",
+     "push": [
+      "buttons_right",
+      "105 mm",
+      "22 mm",
+      "5 mm"
+     ],
+     "force": [
+      0,
+      0,
+      "-40 N"
+     ],
+     "button": "Slam a button"
+    }
+   ]
+  },
+  {
+   "title": "Find the keyboard",
+   "duration": "7 s",
+   "expect": [
+    "joint of cover_left_lift over 80 mm",
+    "design stays upright"
+   ],
+   "inputs": [],
+   "camera": {
+    "from": [
+     "20 deg",
+     "35 deg"
+    ],
+    "at": [
+     0,
+     "230 mm",
+     "130 mm"
+    ],
+    "span": "800 mm"
+   },
+   "steps": [
+    {
+     "t": "0.5 s",
+     "for": "1.5 s",
+     "drive": "cover_left_lift",
+     "to": "160 mm",
+     "grip": "cover_left",
+     "hold": "999 s",
+     "button": "Lift the left cover"
+    }
+   ]
+  },
+  {
+   "title": "Yank the stick",
+   "duration": "4 s",
+   "expect": [
+    "design stays upright"
+   ],
+   "inputs": [
+    "550 mm <= front_left.width <= 570 mm"
+   ],
+   "steps": [
+    {
+     "t": "0.5 s",
+     "for": "0.6 s",
+     "push": [
+      "ball_left",
+      0,
+      0,
+      "50 mm"
+     ],
+     "force": [
+      0,
+      "-60 N",
+      0
+     ],
+     "button": "Yank toward you"
+    }
+   ]
+  }
+ ]
+}

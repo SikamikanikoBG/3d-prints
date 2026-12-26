@@ -1,0 +1,35 @@
+partdown 3
+part "Joint test" {
+  material "PETG"
+  color "#e8703a"
+  made by print(walls: 4, infill: 25)
+  // Printed first, on its own. The same slopes and gaps as the real joints
+  use f = part("front.part")
+  let gap = f.gap
+  // Dovetail pocket, as in the player module
+  sketch pocket_plan on xy {
+    block = rect(40 mm, 14 mm, center: [0, 7 mm])
+    pocket = polygon([[-10 mm - gap, -1 mm], [10 mm + gap, -1 mm], [14 mm + gap, 8.3 mm], [-14 mm - gap, 8.3 mm]])
+    body = block - pocket
+  }
+  pocket_piece = extrude(pocket_plan, 25 mm)
+  // Dovetail, as on the side module
+  sketch tail_plan on xy {
+    back = rect(40 mm, 5 mm, center: [0, 32.7 mm])
+    tail = polygon([[-9.8 mm, 30.7 mm], [9.8 mm, 30.7 mm], [13.87 mm, 40 mm + 0.2 mm], [-13.87 mm, 40 mm + 0.2 mm]])
+    body = back + mirror(tail, across: x, at: 32.7 mm)
+  }
+  tail_piece = extrude(tail_plan, 25 mm)
+  // Lipped rail, as under the modules
+  sketch rail_front on xz(-50 mm) {
+    channel = polygon([[-19 mm, 0], [19 mm, 0], [19 mm, 15 mm], [11.3 mm, 15 mm], [11.3 mm, 14 mm], [15.4 mm, 9.9 mm], [15.4 mm, 9.6 mm], [15.4 mm, 3 mm], [-15.4 mm, 3 mm], [-15.4 mm, 9.9 mm], [-11.3 mm, 14 mm], [-11.3 mm, 15 mm], [-19 mm, 15 mm]])
+  }
+  rail_piece = extrude(rail_front, 30 mm, down: true)
+  // Plate that slides into it
+  sketch plate_front on xz(-88 mm) { plate = polygon([[-15 mm, 0], [15 mm, 0], [11 mm, 4 mm], [-11 mm, 4 mm]]) }
+  plate_piece = extrude(plate_front, 45 mm, down: true)
+  // Holes for one button of each size and the joystick's shaft
+  sketch hole_plan on xy { holes = rect(42 mm, 112 mm, center: [50 mm, 56 mm]) - circle(d: f.button_d, center: [50 mm, 21 mm]) - circle(d: f.button_d - 2 mm, center: [50 mm, 58 mm]) - circle(d: 24 mm, center: [50 mm, 92 mm]) }
+  hole_piece = extrude(hole_plan, f.deck)
+  frame print_bed = place(hole_piece.start, at: [0, 0])
+}

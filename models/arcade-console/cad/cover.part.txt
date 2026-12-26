@@ -1,0 +1,39 @@
+partdown 3
+part "Keyboard cover" {
+  material "PETG"
+  color "#a9b9a8"
+  made by print(walls: 3, infill: 15)
+
+  use f = part("front.part")
+  let width = f.width
+  let depth = f.depth
+  let height = f.height
+  let seam_y = f.seam_y
+  let mid = f.mid
+
+  param k: count = 0 in 0..1 "0 left and 1 right"
+  let t = 2.4 mm
+  let g = 2 * k - 1
+  let y0 = seam_y + 0.4 mm
+  let y1 = 374 mm
+  // Bevelled edges sit in the bevelled seats; the two covers overlap in the middle
+  let x_top = [-186.6 mm - t, 186.6 mm + t][k]
+  let x_low = [-186.6 mm, 186.6 mm][k]
+  let m_top = [1.2 mm, 1.6 mm][k]
+  let m_low = [-1.2 mm, -0.8 mm][k]
+  sketch section on xz(-y0 + t) { plate = polygon([[x_top, height], [m_top, height], [m_low, height - t], [x_low, height - t]]) }
+  plate = extrude(section, y1 - y0 + t, down: true)
+  sketch front_bevel on yz(-200 mm) { bevel = polygon([[y0 - t - 1 mm, height - t - 1 mm], [y0 + 1 mm, height - t - 1 mm], [y0 - t - 1 mm, height + 1 mm]]) }
+  front_edge = cut(front_bevel, depth: 400 mm, from: -400 mm)
+  sketch ribs_plan on xy(height - 12 mm) {
+    long_ribs = repeat(rect(1.8 mm, 188 mm, center: [0, 274 mm]), at: [[g * 178 mm, 0], [g * 94 mm, 0], [g * 10 mm, 0]])
+    cross_ribs = repeat(rect(168 mm, 1.8 mm, center: [g * 94 mm, 0]), at: [[0, 181 mm], [0, 274 mm], [0, 367 mm]])
+    all = long_ribs + cross_ribs
+  }
+  ribs = extrude(ribs_plan, 11 mm)
+  // Rests just above the laptop's body, so a hand on the middle has support
+  sketch post_plan on xy(34.2 mm) { post = rect(9 mm, 14 mm, center: [g * 10 mm, 350 mm]) }
+  post = extrude(post_plan, height - 35.2 mm)
+  frame at = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(plate.top, at: [0, 0])
+}

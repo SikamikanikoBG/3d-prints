@@ -1,0 +1,21 @@
+partdown 3
+part "Picture on the screen" {
+  material "ABS"
+  color "#9fe3d6"
+  bought
+  designation ""
+  sketch words_plan on xy(0.6 mm) {
+    words = text("2 PLAYERS", height: 22 mm, font: mono, at: [0, 26 mm], align: center)
+  }
+  words = extrude(words_plan, 0.4 mm)
+  sketch small_plan on xy(0.6 mm) {
+    small = text("PRESS START", height: 9 mm, font: mono, at: [0, -4 mm], align: center)
+  }
+  small = extrude(small_plan, 0.4 mm)
+  sketch hills_plan on xy(0.6 mm) {
+    ground = rect(330 mm, 14 mm, center: [0, -96 mm])
+    blocks = repeat(rect(22 mm, 10 mm), at: [[-110 mm, -58 mm], [-86 mm, -58 mm], [-62 mm, -58 mm], [60 mm, -40 mm], [84 mm, -40 mm]])
+  }
+  hills = extrude(hills_plan, 0.4 mm)
+  frame back = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

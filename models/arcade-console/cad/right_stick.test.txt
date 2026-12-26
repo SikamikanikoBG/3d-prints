@@ -1,0 +1,81 @@
+{
+ "title": "Right stick",
+ "format": "5.159",
+ "target": 2,
+ "maxDeflection": "3 mm",
+ "body": "front_right",
+ "inputs": [
+  "front_right.height",
+  "front_right.plate_l",
+  "front_right.plate_t",
+  "front_right.deck",
+  "front_right.wall",
+  "100 N * (63 mm + front_right.deck) / front_right.plate_l"
+ ],
+ "partMaterial": "PETG",
+ "madeFor": {
+  "loads": "source=ddhtfmp2166136261;axis=z;parts=05s8d,2,1 30j39,1,0 3iv3f,2,1 3thur,1,1 4iv5w,2,1 689pk,1,0 a8zgb,4,1 dybfw,2,1 gp3ep,2,1 ky0c4,1,0 nemcp,1,0 nvdmf,2,0 o9etk,1,0 ojlhd,2,0 ptq6d,2,1 qqin7,1,0 r0wcs,2,1 rol4g,1,1 u266d,1,0 usome,2,1 zgv6h,2,1;05s8d:contact=34,280,147.5,250.5 0,173,23.5,100.5 0,78,38,78;3iv3f:contact=34,280,34,189 0,173,171,173 0,78,34.2,78;3thur:contact=34,280,34,41 0,173,0,173 0,78,0,78;4iv5w:contact=34,280,74,114 0,173,42,82 0,78,78,78;a8zgb:contact=34,280,208,228 0,173,6,26 0,78,0,8;dybfw:contact=34,280,72,148 0,173,8.6,115.4 0,78,66.3,72.9;gp3ep:contact=34,280,192,269 0,173,122,173 0,78,0,5;ptq6d:contact=34,280,34,280 0,173,165,173 0,78,0,78;r0wcs:contact=34,280,34,118 0,173,9,173 0,78,0,5;rol4g:contact=34,280,34,182 0,173,95,173 0,78,5.2,78;usome:contact=34,280,61.5,126.5 0,173,13.5,110.5 0,78,13,78;zgv6h:contact=34,280,103,181 0,173,128.3,166.3 0,78,64.3,73.3;r0wcs:material=PETG;ptq6d:material=PETG;front_right.height @ front_right.height:mm1:78 @ front_right.height=78;front_right.plate_l @ front_right.plate_l:mm1:97 @ front_right.plate_l=97;front_right.plate_t @ front_right.plate_t:mm1:2 @ front_right.plate_t=2;front_right.deck @ front_right.deck:mm1:3 @ front_right.deck=3;front_right.wall @ front_right.wall:mm1:2 @ front_right.wall=2;100 N * (63 mm + front_right.deck) / front_right.plate_l @ front_right.deck:mm1:3 front_right.plate_l:mm1:97 @ 100*(63+front_right.deck)/front_right.plate_l=68.04124;dybfw:layout=16200,157,-47,62,69.6,246,173,78;rol4g:layout=135000,0,0,280.8,141.4,246,173,78;usome:layout=19000,157,-63,62,62,246,173,78;#=10a15vh",
+  "touches": "0=0.61;0:r0wcs=0.3;1=1;1:r0wcs=1;2=1;2:ptq6d=1;3=1;3:ptq6d=1;4=0.88;4:dybfw=0.84;5=1;5:rol4g=1;5:usome=1;6=0.98;6:dybfw=0.59;6:usome=0.97",
+  "strength": "formed=",
+  "answer": "source=ddhtfmp2166136261;axis=z;solid=4255168361;strength=948948167;up=[0,0,1];asked=1934878679;seconds=79",
+  "edges": "20aas=x 94~94 67.2~120.8 middle min:67.2 max:120.8,y 107~107 13.15~110.85 near max:110.85 max0:74,z 75~75 75~75 near min:75 min:75|stick_hole hole [0,0,-1] from [82,50,75] to [106,74,78] 0t7z-lpm3-39-@lcta"
+ },
+ "partBox": [
+  [34,0,0],
+  [280,173,78]
+ ],
+ "partUp": [0,0,1],
+ "down": [0,0,-1],
+ "loadDuration": 0,
+ "clamps": [
+  {
+   "name": "Rubber foot",
+   "faces": [
+    "tie_rails flat [0,0,-1] from [34,6,0] to [274,173,0] 0t7z-9ak9-6-0mg4-2r7c-@rkz7"
+   ],
+   "rests": true
+  },
+  {
+   "name": "Tie plate",
+   "faces": [
+    "tie_rails flat [-0.71,0,0.71] from [52.3,8,1] to [56.4,92,5.1] 0t7z-lpm3-141-@jgg9"
+   ]
+  },
+  {
+   "name": "Dovetail, left",
+   "faces": [
+    "pockets flat [-0.92,-0.4,0] from [239.68,164.7,5.4] to [243.25,173,69.3] 0t7z-lpm3-108-@yizi"
+   ]
+  },
+  {
+   "name": "Dovetail, right",
+   "faces": [
+    "pockets flat [0.92,-0.4,0] from [214.75,164.7,5.4] to [218.32,173,69.3] 0t7z-lpm3-108-@7q4c"
+   ]
+  }
+ ],
+ "forces": [
+  {
+   "name": "Fork pulls down",
+   "faces": [
+    "fork_rails flat [0,0.71,0.71] from [59,8.25,66.25] to [130.2,13,71] 0t7z-m3x4-141-bfdj-@ic8s"
+   ],
+   "force": [0,0,"-70 N"]
+  },
+  {
+   "name": "Plate pushes up",
+   "faces": [
+    "hollow flat [0,0,-1] from [67.2,13.15,75] to [120.8,110.85,75] 0t7z-vq3e-91-mpwq-0j83-@8qae"
+   ],
+   "spot": ["94 mm","107 mm","75 mm"],
+   "force": [0,0,"70 N"]
+  },
+  {
+   "name": "Plate pushes forward",
+   "faces": [
+    "fork_rails flat [0,1,0] from [59,13.15,73.3] to [130.2,13.15,75] 0t7z-6432-86-3nm9-hrgx-@k0k8"
+   ],
+   "force": [0,"-100 N",0]
+  }
+ ]
+}

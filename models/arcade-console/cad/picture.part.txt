@@ -1,0 +1,11 @@
+partdown 3
+part "Lit screen" {
+  material "ABS"
+  color "#101a3a"
+  bought
+  designation ""
+  // A made-up two-player start screen, so the size of the picture can be judged
+  sketch glass_plan on xy { outline = rect(330 mm, 206 mm) }
+  glass = extrude(glass_plan, 0.6 mm)
+  frame back = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

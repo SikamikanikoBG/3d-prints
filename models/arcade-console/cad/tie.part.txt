@@ -1,0 +1,53 @@
+partdown 3
+part "Tie plate" {
+  material "PETG"
+  color "#a9b9a8"
+  made by print(walls: 4, infill: 80)
+  // Two plates meet under the laptop, one holding the front pair and one the back pair
+  param rear: count = 0 in 0..1 "0 front and 1 rear"
+  let s = 1 - 2 * rear
+  let end_y = [9 mm, 401 mm][rear]
+  let wing_y = [98 mm, 378.5 mm][rear]
+  let meet_y = [205.3 mm, 205.7 mm][rear]
+  let neck = abs(wing_y - end_y) + 10 mm
+  let wing = abs(meet_y - wing_y)
+  let wing_mid = (meet_y + wing_y) / 2
+  sketch plan on xy(1 mm) {
+    neck_shape = rect(112 mm, neck, center: [0, end_y + s * neck / 2])
+    wing_shape = rect(236 mm, wing, center: [0, wing_mid], corner: 8 mm)
+    // Openings let the laptop breathe and save plastic
+    air = repeat(rect(34 mm, wing - 30 mm, corner: 10 mm), at: [[-87 mm, wing_mid], [-27 mm, wing_mid], [27 mm, wing_mid], [87 mm, wing_mid]])
+    gusset = polygon([[55 mm, wing_y - s * 4.8 mm], [57 mm, wing_y - s * 4.8 mm], [64 mm, wing_y + s * 2 mm], [55 mm, wing_y + s * 2 mm]])
+    // The rear one reaches under the vent and keeps it up
+    tongue = rect(66 mm, 9 mm, center: [0, [40 mm, 401.6 mm][rear]])
+    all = neck_shape + wing_shape + tongue - air + gusset + mirror(gusset, across: y)
+  }
+  plate = extrude(plan, 4 mm)
+  // Edges sloped at 45 degrees, held by the lips of the modules
+  let bevel_y = [8 mm, 384 mm][rear]
+  sketch edge_front on xz(-bevel_y) {
+    right = polygon([[57 mm, 0.5 mm], [51.5 mm, 0.5 mm], [57 mm, 6 mm]])
+    both = right + mirror(right, across: y)
+  }
+  bevels = cut(edge_front, depth: [85 mm, 18 mm][rear])
+  // Grooves for the modules' ribs, which stop the halves pulling apart
+  sketch groove_plan on xy(5 mm) { grooves = repeat(rect(3.5 mm, neck, center: [0, end_y + s * neck / 2 - s * 5 mm]), at: [[-50 mm, 200 mm * (rear - 1)], [50 mm, 200 mm * (rear - 1)]]) }
+  // Only the rear one has them, so this cuts nothing in the front one
+  grooves = cut(groove_plan, depth: 1 mm)
+  // Stiffening ribs underneath, still clear of the desk
+  sketch rib_plan on xy(-7 mm) {
+    long = repeat(rect(3.2 mm, abs(meet_y - end_y) - 2 mm, center: [0, (meet_y + end_y) / 2]), at: [[-45 mm, 0], [0, 0], [45 mm, 0]])
+    outer = repeat(rect(2.4 mm, wing - 10 mm, center: [0, wing_mid]), at: [[-106 mm, 0], [106 mm, 0]])
+    cross = repeat(rect(214 mm, 2.4 mm), at: [[0, wing_y + s * 7 mm], [0, meet_y - s * 7 mm]])
+    all = long + outer + cross
+  }
+  ribs = extrude(rib_plan, 8.5 mm)
+  // Thicker where the narrow part meets the wide one
+  sketch thick_plan on xy(-2 mm) { thick = rect(100 mm, [52 mm, 36 mm][rear], center: [0, [86 mm, 382 mm][rear]]) }
+  thick = extrude(thick_plan, 3.5 mm)
+  // Legs that reach the desk, so typing doesn't bend the plate
+  sketch leg_plan on xy(-9.8 mm) { legs = repeat(rect(12 mm, 12 mm), at: [[-100 mm, meet_y - s * 14 mm], [0, meet_y - s * 14 mm], [100 mm, meet_y - s * 14 mm]]) }
+  legs = extrude(leg_plan, 11.5 mm)
+  frame at = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(plate.end, at: [0, 0])
+}

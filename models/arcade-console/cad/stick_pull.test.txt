@@ -1,0 +1,81 @@
+{
+ "title": "Hard stick pull",
+ "format": "5.159",
+ "target": 2,
+ "maxDeflection": "3 mm",
+ "body": "front_left",
+ "inputs": [
+  "front_left.height",
+  "front_left.plate_l",
+  "front_left.plate_t",
+  "front_left.deck",
+  "front_left.wall",
+  "100 N * (63 mm + front_left.deck) / front_left.plate_l"
+ ],
+ "partMaterial": "PETG",
+ "madeFor": {
+  "loads": "source=ddhtfmp2166136261;axis=z;parts=05s8d,2,1 30j39,1,0 3iv3f,2,1 3thur,1,1 4iv5w,2,1 689pk,1,0 a8zgb,4,1 dybfw,2,1 gp3ep,2,1 ky0c4,1,0 nemcp,1,0 nvdmf,2,0 o9etk,1,0 ojlhd,2,0 ptq6d,2,1 qqin7,1,0 r0wcs,2,1 rol4g,1,1 u266d,1,0 usome,2,1 zgv6h,2,1;05s8d:contact=-280,-34,-166.5,-63.5 0,173,23.5,100.5 0,78,38,78;3iv3f:contact=-280,-34,-189,-34 0,173,171,173 0,78,34.2,78;3thur:contact=-280,-34,-41,-34 0,173,0,173 0,78,0,78;4iv5w:contact=-280,-34,-240,-200 0,173,42,82 0,78,78,78;a8zgb:contact=-280,-34,-190,-170 0,173,6,26 0,78,0,8;dybfw:contact=-280,-34,-242,-166 0,173,8.6,115.4 0,78,66.3,72.9;gp3ep:contact=-280,-34,-269,-192 0,173,122,173 0,78,0,5;ptq6d:contact=-280,-34,-280,-34 0,173,165,173 0,78,0,78;r0wcs:contact=-280,-34,-118,-34 0,173,9,173 0,78,0,5;rol4g:contact=-280,-34,-182,-34 0,173,95,173 0,78,5.2,78;usome:contact=-280,-34,-252.5,-187.5 0,173,13.5,110.5 0,78,13,78;zgv6h:contact=-280,-34,-181,-103 0,173,128.3,166.3 0,78,64.3,73.3;r0wcs:material=PETG;ptq6d:material=PETG;front_left.height @ front_left.height:mm1:78 @ front_left.height=78;front_left.plate_l @ front_left.plate_l:mm1:97 @ front_left.plate_l=97;front_left.plate_t @ front_left.plate_t:mm1:2 @ front_left.plate_t=2;front_left.deck @ front_left.deck:mm1:3 @ front_left.deck=3;front_left.wall @ front_left.wall:mm1:2 @ front_left.wall=2;100 N * (63 mm + front_left.deck) / front_left.plate_l @ front_left.deck:mm1:3 front_left.plate_l:mm1:97 @ 100*(63+front_left.deck)/front_left.plate_l=68.04124;dybfw:layout=16200,157,-47,62,69.6,246,173,78;usome:layout=19000,157,-63,62,62,246,173,78;#=1671e6p",
+  "touches": "0=0.62;0:r0wcs=0.31;1=1;1:r0wcs=1;2=1;2:ptq6d=1;3=1;3:ptq6d=1;4=1;4:dybfw=1;5=1;5:usome=1;6=1;6:dybfw=0.69;6:usome=0.99",
+  "strength": "formed=",
+  "answer": "source=ddhtfmp2166136261;axis=z;solid=3002388228;strength=948948167;up=[0,0,1];asked=987954027;seconds=122",
+  "edges": "1h24ucv=x -220~-220 -274.17~-36 near min0:-215.2 min1:-236.8,y 107~107 5.83~171 middle min2:110.85 min3:103.5,z 75~75 75~75 near min:75 min:75|stick_ribs flat [-1,0,0] from [-215.2,116.5,46] to [-215.2,159,75] 0t7z-lpm3-65-@ny7a|stick_rib flat [1,0,0] from [-236.8,116.5,46] to [-236.8,159,75] 0t7z-lpm3-65-@ckty|fork_rails flat [0,-1,0] from [-239,110.85,73.3] to [-183.8,110.85,75] 0t7z-4tfm-86-0esw-psgf-@pk2x|plate_fence flat [0,1,0] from [-249.2,103.5,73.6] to [-246.8,103.5,75] 0t7z-m3x4-100-22jn-@x9bd"
+ },
+ "partBox": [
+  [-280,0,0],
+  [-34,173,78]
+ ],
+ "partUp": [0,0,1],
+ "down": [0,0,-1],
+ "loadDuration": 0,
+ "clamps": [
+  {
+   "name": "Rubber foot",
+   "faces": [
+    "tie_rails flat [0,0,-1] from [-274,6,0] to [-34,173,0] 0t7z-9ak9-6-igif-uo7l-@rkz7"
+   ],
+   "rests": true
+  },
+  {
+   "name": "Tie plate",
+   "faces": [
+    "tie_rails flat [0.71,0,0.71] from [-56.4,8,1] to [-52.3,92,5.1] 0t7z-lpm3-141-@jgg9"
+   ]
+  },
+  {
+   "name": "Dovetail, left",
+   "faces": [
+    "pockets flat [0.92,-0.4,0] from [-243.25,164.7,5.4] to [-239.68,173,69.3] 0t7z-lpm3-108-@7q4c"
+   ]
+  },
+  {
+   "name": "Dovetail, right",
+   "faces": [
+    "pockets flat [-0.92,-0.4,0] from [-218.32,164.7,5.4] to [-214.75,173,69.3] 0t7z-lpm3-108-@yizi"
+   ]
+  }
+ ],
+ "forces": [
+  {
+   "name": "Fork pulls down",
+   "faces": [
+    "fork_rails flat [0,0.71,0.71] from [-239,8.25,66.25] to [-183.8,13,71] 0t7z-m3x4-141-hhji-@ic8s"
+   ],
+   "force": [0,0,"-70 N"]
+  },
+  {
+   "name": "Plate pushes up",
+   "faces": [
+    "hollow flat [0,0,-1] from [-274.17,5.83,75] to [-36,171,75] 0t7z-e7qj-71-hbym-x2mb-@8qae"
+   ],
+   "spot": ["-220 mm","107 mm","75 mm"],
+   "force": [0,0,"70 N"]
+  },
+  {
+   "name": "Plate pushes forward",
+   "faces": [
+    "fork_rails flat [0,1,0] from [-239,13.15,73.3] to [-183.8,13.15,75] 0t7z-vlrv-86-6h5q-shdm-@k0k8"
+   ],
+   "force": [0,"-100 N",0]
+  }
+ ]
+}

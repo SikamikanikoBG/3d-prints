@@ -1,0 +1,10 @@
+partdown 3
+part "Joystick ball" {
+  material "ABS"
+  color "#f0652f"
+  bought
+  designation ""
+  sketch ball_half on xz { half = path([0, 33 mm], arc([0, 68 mm], through: [17.5 mm, 50.5 mm])) }
+  ball = revolve(ball_half, axis: y)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

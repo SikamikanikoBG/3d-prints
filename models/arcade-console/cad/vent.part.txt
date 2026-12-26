@@ -1,0 +1,19 @@
+partdown 3
+part "Rear vent" {
+  material "PETG"
+  color "#a9b9a8"
+  made by print(walls: 3, infill: 15)
+  // Stands in grooves between the side modules, above the rear tie plate
+  sketch panel_front on xz(-404.4 mm) {
+    low_panel = rect(77.2 mm, 62 mm, center: [0, 36.5 mm])
+    top_tab = rect(67 mm, 14 mm, center: [0, 67 mm])
+    panel = low_panel + top_tab
+    slits = repeat(slot(from: [0, 30 mm], to: [0, 64 mm], width: 4 mm), at: row(from: [-28 mm, 0], to: [28 mm, 0], count: 8))
+    // The mains cable leaves here
+    cable = rect(26 mm, 18 mm, center: [0, 13 mm], corner: [0, 0, 6 mm, 6 mm])
+    face = panel - slits - cable
+  }
+  panel = extrude(panel_front, 2.8 mm, down: true)
+  frame at = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(panel.start, at: [0, 0])
+}

@@ -1,0 +1,13 @@
+partdown 3
+part "USB board" {
+  material "FR4" (density: 1850 kg/m3)
+  color "#1f6f4a"
+  bought
+  designation "USB encoder board from the kit"
+  // rough: guessed size, measure the kit's own
+  sketch plan on xy { board = rect(78 mm, 38 mm) }
+  board = extrude(plan, 1.6 mm)
+  sketch plug_plan on xy { plugs = rect(66 mm, 26 mm) }
+  plugs = extrude(plug_plan, 9 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

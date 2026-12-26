@@ -1,0 +1,12 @@
+partdown 3
+part "Small speaker" {
+  material "ABS"
+  color "#2b2d31"
+  bought
+  designation "Small USB speaker, up to 66 x 100 x 64 mm"
+  mass 250 g
+  // rough: the person's old speakers have not been measured
+  sketch plan on xy { box = rect(66 mm, 100 mm, corner: 6 mm) }
+  box = extrude(plan, 60 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

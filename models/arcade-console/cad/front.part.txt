@@ -1,0 +1,135 @@
+partdown 3
+part "Player module" {
+  material "PETG"
+  color "#a9b9a8"
+  made by print(walls: 4, infill: 20)
+  param width = 560 mm in 540..580 mm "Console width"
+  param depth = 411 mm in 400..411 mm "Console depth"
+  param height = 78 mm in 74..90 mm "Body height"
+  param wall = 2 mm in 1.6..3 mm "Wall thickness"
+  param deck = 3 mm in 2.4..4 mm "Deck thickness"
+  // rough: hole for the kit's buttons, 28 or 30 mm, measure first
+  param button_d = 30 mm in 24..31 mm "Button hole"
+  // rough: joystick plate, measure the kit's own
+  param plate_l = 97 mm in 80..100 mm "Joystick plate length"
+  param plate_w = 53 mm in 40..60 mm "Joystick plate width"
+  param plate_t = 2 mm in 1..4 mm "Joystick plate thickness"
+  param gap = 0.25 mm in 0.1..0.5 mm "Sliding gap a side"
+  param k: count = 0 in 0..1 "Player, 0 left and 1 right"
+  let seam_y = 173 mm
+  let mid = 34 mm
+  let g = 2 * k - 1
+  let sx = [-220 mm, 94 mm][k]
+  let sy = 62 mm
+
+  sketch plan on xy { outline = rect(width, depth, center: [0, depth / 2], corner: 60 mm) }
+  body = extrude(plan, height)
+  // The rounding starts at 45 degrees, so it prints without supports
+  top_bevel = chamfer(edges(body.top, body.sides), 6 mm)
+  foot_bevel = chamfer(edges(body.bottom, body.sides), 6 mm)
+  top_soft = fillet(edges(top_bevel, body.sides), 14 mm)
+  foot_soft = fillet(edges(foot_bevel, body.sides), 10 mm)
+
+  // Keep this player's corner only
+  sketch region on xy { mine = rect(width / 2 - mid, seam_y, center: [g * (width / 2 + mid) / 2, seam_y / 2]) }
+  corner_only = cut(region, outside: true)
+  hollow = shell(open: body.bottom, wall: wall, except: [[body.top, deck]])
+  // Rail that the joystick's fork slides under, front and back
+  let a = plate_l / 2
+  // The left module has a round corner here, so its rail is shorter
+  let reach = [19 mm, 36 mm][k]
+  let pad_reach = [10 mm, 36 mm][k]
+  let side_length = [83 mm, 101 mm][k]
+  let zp = height - deck - plate_t
+  sketch fork_rails_side on yz(sx - reach) {
+    front_rail = polygon([[sy - a - 8 mm, height - 7.5 mm], [sy - a - 4 mm, height - 1.8 mm], [sy - a - 0.35 mm, height - 1.8 mm], [sy - a - 0.35 mm, zp + 0.3 mm], [sy - a - 3.6 mm, zp + 0.3 mm], [sy - a - 5.25 mm, zp - 1.35 mm], [sy - a - 5.25 mm, zp - 2 mm], [sy - a - 0.5 mm, zp - 6.75 mm], [sy - a - 0.5 mm, zp - 8 mm], [sy - a - 8 mm, zp - 8 mm]])
+    brace = rect(4 mm, 12 mm, center: [sy + a + 7.5 mm, height - 7 mm])
+    both = front_rail + mirror(front_rail, across: y, at: sy) + brace
+  }
+  fork_rails = extrude(fork_rails_side, 36.2 mm + reach)
+  // Solid backing that ties the front rail to the front wall
+  sketch front_pad_side on yz(sx - pad_reach) { pad = polygon([[2.5 mm, 58 mm], [3 mm, 58 mm], [8 mm, 63 mm], [8 mm, 76.3 mm], [3 mm, 71.3 mm], [2.5 mm, 67 mm]]) }
+  front_pad = extrude(front_pad_side, 46 mm + pad_reach)
+  // Ribs that carry the stick's pull back to the rear wall
+  sketch stick_ribs_side on yz(sx - 19.2 mm) { rib = polygon([[sy + a + 6 mm, height - 2 mm], [seam_y - 1 mm, height - 2 mm], [seam_y - 1 mm, 46 mm], [seam_y - 14.5 mm, 46 mm], [sy + a + 6 mm, height - 13 mm]]) }
+  stick_rib = extrude(stick_ribs_side, 2.4 mm)
+  stick_ribs = repeat(stick_rib, count: 2, by: [24 mm, 0, 0])
+  // Low frame that stops the joystick plate moving sideways
+  sketch plate_plan on xy(height - deck - 1.4 mm) {
+    left_side = rect(2.4 mm, side_length, center: [sx - plate_w / 2 - 1.5 mm, sy])
+    right_side = rect(10.4 mm, plate_l + 6 mm, center: [sx + plate_w / 2 + 5.5 mm, sy])
+    fence = left_side + right_side
+  }
+  plate_fence = extrude(plate_plan, 1.9 mm)
+  stick_hole = hole(body.top, at: [sx, sy], d: 24 mm)
+  button_holes = hole(body.top, at: [[sx + 70 mm, 78 mm], [sx + 105 mm, 84 mm], [sx + 140 mm, 78 mm], [sx + 70 mm, 40 mm], [sx + 105 mm, 46 mm], [sx + 140 mm, 40 mm]], d: button_d)
+  // Two ribs that hold the edge of the tie plate, up, down and sideways
+  sketch tie_rails_front on xz(-8 mm) {
+    inner = polygon([[g * 48.5 mm, height - 1 mm], [g * 51.5 mm, height - 1 mm], [g * 51.5 mm, 5.3 mm], [g * 48.5 mm, 5.3 mm]])
+    outer = polygon([[g * 59 mm, height - 1 mm], [g * 56.4 mm, height - 1 mm], [g * 56.4 mm, 5.1 mm], [g * 52.3 mm, 1 mm], [g * 52.3 mm, 0], [g * 59 mm, 0]])
+  }
+  tie_rails = extrude(tie_rails_front, 84 mm, down: true)
+  sketch lock_way_plan on xy { slot = rect(77.8 mm, 12 mm, center: [g * 229.5 mm, seam_y - 5 mm]) }
+  lock_way = cut(lock_way_plan, depth: 5.4 mm, from: -5.4 mm)
+  // Window for the USB cables between this module and the side module
+  sketch cable_front on xz(-seam_y - 1 mm) { window = rect(12 mm, 26 mm, center: [g * 202 mm, 44 mm], corner: 3 mm) }
+  cable_way = cut(cable_front, depth: 6 mm, from: -6 mm)
+  // These carry the deck's load on from the tie rails to the rear wall
+  sketch deck_rib_side on yz(g * 57.7 mm - 1.3 mm) { rib = polygon([[90 mm, height - 2 mm], [seam_y - 1 mm, height - 2 mm], [seam_y - 1 mm, 58 mm], [102 mm, 58 mm], [90 mm, 42 mm]]) }
+  deck_rib = extrude(deck_rib_side, 2.6 mm)
+  // Rails for the sliding lock, shared with the side module behind
+  sketch lock_rails_front on xz(-118 mm) {
+    outside = polygon([[g * 273.5 mm, 0], [g * 264.3 mm, 0], [g * 264.3 mm, 1 mm], [g * 268.4 mm, 5.1 mm], [g * 268.4 mm, 5.4 mm], [g * 264.3 mm, 5.4 mm], [g * 278.5 mm, 19.6 mm], [g * 278.5 mm, 5 mm]])
+    inside = polygon([[g * 187 mm, 0], [g * 194.7 mm, 0], [g * 194.7 mm, 1 mm], [g * 190.6 mm, 5.1 mm], [g * 190.6 mm, 5.4 mm], [g * 194.7 mm, 5.4 mm], [g * 190 mm, 10.1 mm], [g * 190 mm, height - 1 mm], [g * 187 mm, height - 1 mm]])
+  }
+  lock_rails = extrude(lock_rails_front, seam_y - 119 mm, down: true)
+  sketch lock_stop_plan on xy { stop = rect(12 mm, 3 mm, center: [g * 193 mm, 119.5 mm]) }
+  lock_stop = extrude(lock_stop_plan, height - 1 mm)
+  // Slope that ties the lock's stop into the joystick rail
+  let brace_y = 116.5 mm
+  let brace_low = [111 mm, 116.5 mm][k]
+  sketch stop_brace_side on yz(g * 193 mm - 6 mm) { brace = polygon([[120 mm, height - 2 mm], [120 mm, 42 mm], [118 mm, 42 mm], [brace_low, 58 mm], [brace_low, 64.9 mm], [brace_y, 64.9 mm], [brace_y, height - 2 mm]]) }
+  stop_brace = extrude(stop_brace_side, 12 mm)
+  // Dovetail pockets: one for the side module, two for the middle piece
+  sketch back_block_plan on xy(6 mm) { block = rect(40 mm, 14 mm, center: [g * 229 mm, seam_y - 7 mm]) }
+  back_block = extrude(back_block_plan, height - 7 mm)
+  sketch mid_block_plan on xy(6 mm) { block = rect(12 mm, 34 mm, center: [g * (mid + 6 mm), 27 mm]) }
+  mid_block = extrude(mid_block_plan, height - 7 mm)
+  sketch mid_block_2_plan on xy(47 mm) { block = rect(12 mm, 34 mm, center: [g * (mid + 6 mm), 147 mm]) }
+  mid_block_2 = extrude(mid_block_2_plan, height - 48 mm)
+  sketch pocket_plan on xy {
+    back = polygon([[g * 229 mm - 10 mm - gap, seam_y + 1 mm], [g * 229 mm + 10 mm + gap, seam_y + 1 mm], [g * 229 mm + 14 mm + gap, seam_y - 8.3 mm], [g * 229 mm - 14 mm - gap, seam_y - 8.3 mm]])
+    front_mid = polygon([[g * (mid - 1 mm), 19 mm - gap], [g * (mid - 1 mm), 35 mm + gap], [g * (mid + 7.3 mm), 38 mm + gap], [g * (mid + 7.3 mm), 16 mm - gap]])
+    back_mid = polygon([[g * (mid - 1 mm), 139 mm - gap], [g * (mid - 1 mm), 155 mm + gap], [g * (mid + 7.3 mm), 158 mm + gap], [g * (mid + 7.3 mm), 136 mm - gap]])
+  }
+  pockets = cut(pocket_plan, depth: 69.3 mm, from: -69.3 mm)
+  // Room for the laptop's front edge
+  sketch laptop_plan on xy { room = rect(374 mm, 82 mm, center: [0, 134 mm]) }
+  laptop_room = cut(laptop_plan, depth: 46 mm, from: -46 mm)
+  // The tie plate and the button wires pass under the end wall
+  sketch under_plan on xy { slot = rect(20 mm, 88 mm, center: [g * (mid + 3 mm), 52 mm]) }
+  under_end = cut(under_plan, depth: 5.4 mm, from: -5.4 mm)
+  sketch wire_plan on xy { slot = rect(20 mm, 30 mm, center: [g * (mid + 4 mm), 66 mm]) }
+  wire_way = cut(wire_plan, depth: 34 mm, from: -34 mm)
+  // 45 degree seat for the keyboard covers
+  sketch seat_side on yz(-190.4 mm) { bevel = polygon([[seam_y + 1 mm, height + 1 mm], [seam_y - 3.4 mm, height + 1 mm], [seam_y + 1 mm, height - 3.4 mm]]) }
+  cover_seat = cut(seat_side, depth: 380.8 mm, from: -380.8 mm)
+  // Pad for the push-in rubber foot, clear of the joystick's and fork's way in
+  let foot_x = [-180 mm, 218 mm][k]
+  sketch foot_side on yz(foot_x - 10 mm) { pad = polygon([[8 mm, 0], [26 mm, 0], [26 mm, 2 mm], [2 mm, 26 mm], [1.5 mm, 6 mm]]) }
+  foot_pad = extrude(foot_side, 20 mm)
+  frame foot_at = place(origin: [foot_x, 17 mm, 0], z: [0, 0, -1], x: [1, 0, 0])
+  sketch foot_hole_plan on xy { hole = circle(d: 8 mm, center: [foot_x, 16 mm]) }
+  foot_hole = cut(foot_hole_plan, depth: 10 mm, from: -10 mm)
+  // Slot that holds the USB board by its edges
+  sketch board_side on yz(g * 142 mm - 40 mm) {
+    low = polygon([[126 mm, height - 1 mm], [128 mm, height - 1 mm], [128 mm, 64 mm], [130.5 mm, 61.5 mm], [130.5 mm, 60.5 mm], [126 mm, 60.5 mm]])
+    // Deeper at the back, so the board tilts in there first
+    high = polygon([[171.5 mm, 64 mm], [164.5 mm, 57 mm], [164.5 mm, 56 mm], [171.5 mm, 52 mm]])
+    both = low + high
+  }
+  board_slot = extrude(board_side, 80 mm)
+  frame at = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame stick_seat = place(origin: [sx, sy, height], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(body.top, at: [0, 0])
+}

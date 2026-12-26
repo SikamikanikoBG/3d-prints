@@ -1,0 +1,50 @@
+partdown 3
+part "Middle piece" {
+  material "PETG"
+  color "#a9b9a8"
+  made by print(walls: 3, infill: 15)
+
+  use f = part("front.part")
+  let width = f.width
+  let depth = f.depth
+  let height = f.height
+  let wall = f.wall
+  let deck = f.deck
+  let seam_y = f.seam_y
+  let mid = f.mid
+
+  sketch plan on xy { outline = rect(width, depth, center: [0, depth / 2], corner: 60 mm) }
+  body = extrude(plan, height)
+  // The rounding starts at 45 degrees, so it prints without supports
+  top_bevel = chamfer(edges(body.top, body.sides), 6 mm)
+  foot_bevel = chamfer(edges(body.bottom, body.sides), 6 mm)
+  top_soft = fillet(edges(top_bevel, body.sides), 14 mm)
+  foot_soft = fillet(edges(foot_bevel, body.sides), 10 mm)
+
+  sketch region on xy { mine = rect(2 * mid - 0.4 mm, seam_y, center: [0, seam_y / 2]) }
+  middle_only = cut(region, outside: true)
+  hollow = shell(open: body.bottom, wall: wall, except: [[body.top, deck]])
+  start_holes = hole(body.top, at: [[-16.5 mm, 58 mm], [16.5 mm, 58 mm], [-16.5 mm, 96 mm], [16.5 mm, 96 mm]], d: f.button_d - 2 mm)
+  // Dovetails that slide into both player modules
+  let e = mid - 1.5 mm
+  sketch tail_plan on xy(5.6 mm) {
+    front = polygon([[e, 19.18 mm], [e, 34.82 mm], [mid + 7 mm, 37.89 mm], [mid + 7 mm, 16.11 mm]])
+    back = polygon([[e, 139.18 mm], [e, 154.82 mm], [mid + 7 mm, 157.89 mm], [mid + 7 mm, 136.11 mm]])
+    all = front + back + mirror(front, across: y) + mirror(back, across: y)
+  }
+  tails = extrude(tail_plan, 63.4 mm)
+  // Sloped tops, so the dovetails print without supports
+  sketch tail_slope on xz { slope = polygon([[mid - 0.2 mm, 71 mm], [mid - 0.2 mm, 69 mm], [mid + 9 mm, 59.8 mm], [mid + 9 mm, 71 mm]]) }
+  slopes = cut(tail_slope, depth: 340 mm, both: true)
+  slopes_2 = mirror(slopes, across: yz)
+  sketch laptop_plan on xy { room = rect(374 mm, 82 mm, center: [0, 134 mm]) }
+  laptop_room = cut(laptop_plan, depth: 46 mm, from: -46 mm)
+  sketch under_plan on xy { slot = rect(100 mm, 88 mm, center: [0, 52 mm]) }
+  under_end = cut(under_plan, depth: 5.4 mm, from: -5.4 mm)
+  sketch wire_plan on xy { slot = rect(100 mm, 30 mm, center: [0, 66 mm]) }
+  wire_way = cut(wire_plan, depth: 34 mm, from: -34 mm)
+  sketch seat_side on yz(-60 mm) { bevel = polygon([[seam_y + 1 mm, height + 1 mm], [seam_y - 3.4 mm, height + 1 mm], [seam_y + 1 mm, height - 3.4 mm]]) }
+  cover_seat = cut(seat_side, depth: 120 mm, from: -120 mm)
+  frame at = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(body.top, at: [0, 0])
+}

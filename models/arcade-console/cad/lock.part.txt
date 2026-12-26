@@ -1,0 +1,37 @@
+partdown 3
+part "Sliding lock" {
+  material "PETG"
+  color "#e8703a"
+  made by print(walls: 4, infill: 60)
+  param bump = 1 mm in 0.5..1.5 mm "Click bump"
+  // Drawn locked, on the left side
+  sketch plan on xy(1 mm) {
+    plate = rect(75 mm, 146 mm, center: [-229.5 mm, 195 mm])
+    // Thin springy finger with a bump at its end
+    slit = slot(from: [-259 mm, 222 mm], to: [-259 mm, 262 mm], width: 2.4 mm)
+    slit_end = rect(12 mm, 2.4 mm, center: [-264 mm, 262 mm])
+    sound = repeat(circle(d: 7 mm), at: grid(center: [-229.5 mm, 216 mm], count: [4, 7], step: [11 mm, 11 mm]))
+    all = plate - slit - slit_end - sound
+  }
+  plate = extrude(plan, 4 mm)
+  sketch edge_front on xz(-109 mm) {
+    left = polygon([[-272 mm, 0.5 mm], [-263.5 mm, 0.5 mm], [-268.5 mm, 5.5 mm], [-272 mm, 5.5 mm]])
+    right = polygon([[-190 mm, 0.5 mm], [-195.5 mm, 0.5 mm], [-190.5 mm, 5.5 mm], [-190 mm, 5.5 mm]])
+  }
+  bevels = cut(edge_front, depth: 180 mm)
+  // The bump that clicks into the side module, sloped like the edge
+  sketch nib_plan on xy(1 mm) { nib = polygon([[-264 mm, 249 mm], [-268 mm - bump, 254.5 mm], [-268 mm - bump, 256.5 mm], [-264 mm, 260.5 mm]]) }
+  nib = extrude(nib_plan, 4 mm)
+  sketch nib_front on xz(-240 mm) { under = polygon([[-274 mm, 0.5 mm], [-263.5 mm - bump, 0.5 mm], [-268.5 mm - bump, 5.5 mm], [-274 mm, 5.5 mm]]) }
+  nib_slope = cut(nib_front, depth: 21 mm)
+  // Ribs that stiffen it, and a bar to push with the thumbs
+  sketch rib_plan on xy(-7.4 mm) {
+    ribs = repeat(rect(3.6 mm, 140 mm, center: [0, 194 mm]), at: [[-256 mm, 0], [-240.5 mm, 0], [-218.5 mm, 0], [-201 mm, 0]])
+    bars = repeat(rect(57.4 mm, 2.4 mm, center: [-228.5 mm, 0]), at: [[0, 125.2 mm], [0, 263 mm]])
+    all = ribs + bars
+  }
+  ribs = extrude(rib_plan, 8.9 mm)
+  frame slide = place(origin: [0, 0, 0], z: [0, 1, 0], x: [1, 0, 0])
+  frame at = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(plate.end, at: [0, 0])
+}

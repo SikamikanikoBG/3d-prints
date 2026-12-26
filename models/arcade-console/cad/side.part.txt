@@ -1,0 +1,100 @@
+partdown 3
+part "Side module" {
+  material "PETG"
+  color "#a9b9a8"
+  made by print(walls: 3, infill: 15)
+
+  use f = part("front.part")
+  let width = f.width
+  let depth = f.depth
+  let height = f.height
+  let wall = f.wall
+  let deck = f.deck
+  // rough: goes with the laptop's width, 364 mm
+  param ledge_x = 176.9 mm in 170..184 mm "Laptop ledge from the middle"
+  let seam_y = f.seam_y
+  let mid = f.mid
+
+  sketch plan on xy { outline = rect(width, depth, center: [0, depth / 2], corner: 60 mm) }
+  body = extrude(plan, height)
+  // The rounding starts at 45 degrees, so it prints without supports
+  top_bevel = chamfer(edges(body.top, body.sides), 6 mm)
+  foot_bevel = chamfer(edges(body.bottom, body.sides), 6 mm)
+  top_soft = fillet(edges(top_bevel, body.sides), 14 mm)
+  foot_soft = fillet(edges(foot_bevel, body.sides), 10 mm)
+
+  // The left one is drawn, and the right one is its mirror image
+  sketch region on xy {
+    corner = rect(width / 2 - mid, depth - seam_y - 0.2 mm, center: [-(width / 2 + mid) / 2, (depth + seam_y + 0.2 mm) / 2])
+    mine = corner - rect(374 mm, 300 mm, center: [0, 251 mm]) - rect(392 mm, 28.6 mm, center: [0, 388.3 mm])
+  }
+  corner_only = cut(region, outside: true)
+  hollow = shell(open: body.bottom, wall: wall, except: [[body.top, deck]])
+  // Thick front wall, so the dovetail can't tear out of it
+  sketch thick_front on xz(-seam_y - 1 mm) { wall_shape = polygon([[-277.5 mm, 8 mm], [-277.5 mm, 66 mm], [-271.5 mm, 76 mm], [-188 mm, 76 mm], [-188 mm, 5.5 mm], [-274.5 mm, 5.5 mm]]) }
+  thick_wall = extrude(thick_front, 6.8 mm, down: true)
+  sketch gusset_plan on xy(8 mm) {
+    outer = polygon([[-278 mm, seam_y + 6 mm], [-278 mm, seam_y + 28 mm], [-263.5 mm, seam_y + 8 mm], [-263.5 mm, seam_y + 6 mm]])
+    inner = polygon([[-188 mm, seam_y + 6 mm], [-188 mm, seam_y + 26 mm], [-195.5 mm, seam_y + 8 mm], [-195.5 mm, seam_y + 6 mm]])
+    both = outer + inner
+  }
+  gussets = extrude(gusset_plan, 58 mm)
+  // Their tops, kept inside the rounded edge
+  sketch gusset_top_plan on xy(60 mm) {
+    outer = polygon([[-271.5 mm, seam_y + 6 mm], [-271.5 mm, seam_y + 28 mm], [-263.5 mm, seam_y + 8 mm], [-263.5 mm, seam_y + 6 mm]])
+    inner = polygon([[-188 mm, seam_y + 6 mm], [-188 mm, seam_y + 26 mm], [-195.5 mm, seam_y + 8 mm], [-195.5 mm, seam_y + 6 mm]])
+    both = outer + inner
+  }
+  gusset_tops = extrude(gusset_top_plan, 16 mm)
+  // Dovetail that slides into the player module
+  sketch tail_plan on xy(6 mm) { tail = polygon([[-238.8 mm, seam_y + 1.5 mm], [-219.2 mm, seam_y + 1.5 mm], [-215.13 mm, seam_y - 8 mm], [-242.87 mm, seam_y - 8 mm]]) }
+  tail = extrude(tail_plan, 63 mm)
+  sketch tail_slope on yz(-260 mm) { slope = polygon([[seam_y, 71 mm], [seam_y, 69 mm], [seam_y - 10 mm, 59 mm], [seam_y - 10 mm, 71 mm]]) }
+  slope = cut(tail_slope, depth: 60 mm, from: -60 mm)
+  sketch lock_way_plan on xy { slot = rect(77.8 mm, 8 mm, center: [-229.5 mm, seam_y + 2 mm]) }
+  lock_way = cut(lock_way_plan, depth: 5.4 mm, from: -5.4 mm)
+  // Window for the USB cables between this module and the player module
+  sketch cable_front on xz(-seam_y + 1 mm) { window = rect(12 mm, 26 mm, center: [-202 mm, 44 mm], corner: 3 mm) }
+  cable_way = cut(cable_front, depth: 12 mm)
+  // Rails for the sliding lock
+  sketch lock_rails_front on xz(-seam_y - 0.2 mm) {
+    outside = polygon([[-273.5 mm, 0], [-264.3 mm, 0], [-264.3 mm, 1 mm], [-268.4 mm, 5.1 mm], [-268.4 mm, 5.4 mm], [-264.3 mm, 5.4 mm], [-278.5 mm, 19.6 mm], [-278.5 mm, 5 mm]])
+    inside = polygon([[-187.5 mm, 0], [-194.7 mm, 0], [-194.7 mm, 1 mm], [-190.6 mm, 5.1 mm], [-190.6 mm, 5.4 mm], [-194.7 mm, 5.4 mm], [-187.5 mm, 12.6 mm]])
+  }
+  lock_rails = extrude(lock_rails_front, 175 mm, down: true)
+  // Notches for the lock's spring bump, open and locked
+  sketch click_plan on xy { clicks = repeat(rect(8 mm, 13 mm), at: [[-267.5 mm, 255 mm], [-267.5 mm, 315 mm]]) }
+  lock_clicks = cut(click_plan, depth: 9 mm, from: -9 mm)
+  // Opening to the laptop's ports and for the cables
+  sketch port_side on yz(-196 mm) { room = rect(120 mm, 66 mm, center: [275 mm, 13 mm], corner: 12 mm) }
+  ports = cut(port_side, depth: 12 mm, from: -12 mm)
+  // Rib that keeps the speaker in the front of the box
+  sketch speaker_stop_plan on xy(25 mm) { rib = rect(83 mm, 2 mm, center: [-229.5 mm, 291 mm]) }
+  speaker_stop = extrude(speaker_stop_plan, height - 26 mm)
+  // Sloped ledges that carry the laptop by its bottom side edges
+  sketch ledge_front on xz(-336 mm) { ledge = polygon([[-188 mm, 0], [-ledge_x, 0], [-188 mm, 188 mm - ledge_x]]) }
+  ledge_rear = extrude(ledge_front, 38 mm, down: true)
+  sketch ledge_2_front on xz(-182 mm) { ledge = polygon([[-188 mm, 0], [-ledge_x, 0], [-188 mm, 188 mm - ledge_x]]) }
+  ledge_fore = extrude(ledge_2_front, 32 mm, down: true)
+  // Ribs that hold the edge of the rear tie plate
+  sketch tie_inner_side on yz(-51.5 mm) { rib = polygon([[385 mm, 4.2 mm], [405 mm, 4.2 mm], [405 mm, 28 mm], [403 mm, 27 mm], [385 mm, 9 mm]]) }
+  tie_inner = extrude(tie_inner_side, 3 mm)
+  sketch tie_outer_side on yz(-59 mm) { rib = polygon([[385 mm, 0], [404 mm, 0], [408 mm, 5 mm], [409.5 mm, 7.5 mm], [409.5 mm, 33.5 mm], [403 mm, 27 mm], [385 mm, 9 mm]]) }
+  tie_outer = extrude(tie_outer_side, 2.6 mm)
+  sketch tie_lip_front on xz(-385 mm) { lip = polygon([[-57 mm, 0], [-52.3 mm, 0], [-52.3 mm, 1 mm], [-56.4 mm, 5.1 mm], [-57 mm, 5.1 mm]]) }
+  tie_lip = extrude(tie_lip_front, 18 mm, down: true)
+  // Block with a groove that the vent slides up into
+  sketch vent_side on yz(-43 mm) { end = polygon([[403 mm, 0], [405 mm, 0.5 mm], [409.5 mm, 7 mm], [409.5 mm, 71.5 mm], [405.2 mm, 76 mm], [403 mm, 76 mm]]) }
+  vent_block = extrude(vent_side, 9 mm)
+  sketch vent_groove_plan on xy { groove = rect(6 mm, 3.2 mm, center: [-36 mm, 405.8 mm]) }
+  vent_groove = cut(vent_groove_plan, depth: 68 mm, from: -68 mm)
+  sketch seat_front on xz(-seam_y) { bevel = polygon([[-186 mm, height + 1 mm], [-190.4 mm, height + 1 mm], [-186 mm, height - 3.4 mm]]) }
+  cover_seat = cut(seat_front, depth: 215 mm)
+  // Post for the push-in rubber foot
+  sketch post_plan on xy { post = circle(d: 18 mm, center: [-238 mm, 378 mm]) }
+  post = extrude(post_plan, height - 1 mm)
+  sketch foot_hole_plan on xy { hole = circle(d: 8 mm, center: [-238 mm, 378 mm]) }
+  foot_hole = cut(foot_hole_plan, depth: 10 mm, from: -10 mm)
+  frame at = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(body.top, at: [0, 0])
+}

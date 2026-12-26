@@ -7,6 +7,7 @@ plus the tools and the Claude Code skill used to design them.
 |---|---|---|
 | [Vader GPU holder](models/vader-gpu-holder/) | Vertical stand for a 4th GPU (ASUS ROG Strix RTX 3090) on a PCIe riser inside a Phanteks Enthoo Pro 2 Server | 1 plate, ~391 g PETG, ~9.5 h |
 | [Footrest](models/footrest/) | Under-desk footrest, two wedges with a shoe-like toe cap that hides your socks from the person across the desk | 2 plates, ~261 g PETG, ~9 h |
+| [Arcade console](models/arcade-console/) | Two-player arcade console around an old 15.4" laptop, no screws or glue. **Work in progress, not printed yet**: STL and CAD source only, no Bambu project or generator | 16 pieces, ~2.44 kg PETG, ~61 h |
 
 <p>
 <img src="models/vader-gpu-holder/images/v5_front.png" height="320">

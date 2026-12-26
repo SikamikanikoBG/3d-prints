@@ -1,0 +1,19 @@
+partdown 3
+part "Six buttons" {
+  material "ABS"
+  color "#f0652f"
+  bought
+  designation "6 arcade buttons, 30 mm, from the kit"
+  // rough: guessed depth of a clip-in button with its wires
+  param below = 40 mm in 20..50 mm "Depth below the panel"
+  let at = [[70 mm, 16 mm], [105 mm, 22 mm], [140 mm, 16 mm], [70 mm, -22 mm], [105 mm, -16 mm], [140 mm, -22 mm]]
+  sketch collar_plan on xy { collar = repeat(circle(d: 33 mm), at: at) }
+  collars = extrude(collar_plan, 2.5 mm)
+  soft = fillet(edges(collars.end, collars.sides), 1.2 mm)
+  sketch cap_plan on xy(2.5 mm) { caps = repeat(circle(d: 24 mm), at: at) }
+  caps = extrude(cap_plan, 3 mm)
+  cap_soft = fillet(edges(caps.end, caps.sides), 1.2 mm)
+  sketch body_plan on xy { bodies = repeat(circle(d: 29.4 mm), at: at) }
+  bodies = extrude(body_plan, below, down: true)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,40 @@
+partdown 3
+part "Screen hood, left" {
+  material "PETG"
+  color "#a9b9a8"
+  made by print(walls: 3, infill: 15)
+  // Flat here: x across, y up along the laptop's lid, z toward the player
+  param low = 38 mm in 30..60 mm "Lower edge above the hinge"
+  param top = 266 mm in 260..280 mm "Upper edge above the hinge"
+  // rough: where the picture is on the lid
+  param picture_low = 42 mm in 20..60 mm "Picture starts"
+  param picture_h = 208 mm in 190..220 mm "Picture height"
+  param picture_w = 332 mm in 320..345 mm "Picture width"
+  let half = 192 mm
+  sketch plan on xy(-18 mm) { outline = polygon([[-half, low], [half, low], [half, top - 18 mm], [half - 18 mm, top], [-half + 18 mm, top], [-half, top - 18 mm]], corner: [0, 0, 30 mm, 0, 0, 30 mm]) }
+  body = extrude(plan, 24 mm)
+  soft = chamfer(edges(body.top + body.bottom, body.side(edge[1]) + body.side(edge[2]) + body.side(edge[3]) + body.side(edge[4]) + body.side(edge[5]) + body.side(corner[2]) + body.side(corner[5])), 5 mm)
+  hollow = shell(open: body.side(edge[0]), wall: 2 mm)
+  sketch window_plan on xy { window = rect(picture_w, picture_low + picture_h - low + 11 mm, center: [0, (picture_low + picture_h + low - 9 mm) / 2]) }
+  window = cut(window_plan, depth: 20 mm, from: -20 mm)
+  // The two halves hook together behind the lid and slide apart upward
+  sketch half_front on xy(20 mm) { other = rect(300 mm, 400 mm, center: [149.9 mm, 150 mm]) }
+  half_cut = cut(half_front, depth: 60 mm)
+  sketch half_back on xy(-10 mm) { other = rect(300 mm, 400 mm, center: [141.7 mm, 150 mm]) }
+  back_cut = cut(half_back, depth: 20 mm)
+  sketch hook_section on xz(-low) {
+    pad = rect(14 mm, 4.4 mm, center: [-16 mm, -14.8 mm])
+    leaf = rect(23 mm, 2 mm, center: [-10.5 mm, -13.6 mm])
+    bead = rect(2 mm, 1.5 mm, center: [-4.6 mm, -14.95 mm])
+  }
+  hook = extrude(hook_section, top - low - 9 mm, down: true)
+  frame print_bed = place(body.side(edge[3]), at: [0, 0])
+  // Sloped start, so the hook prints without supports
+  let hook_end = top - 9 mm
+  sketch hook_slope_plan on xy(-11 mm) { slope = polygon([[-9 mm, hook_end + 1 mm], [2 mm, hook_end + 1 mm], [2 mm, hook_end - 11 mm], [-9 mm, hook_end]]) }
+  hook_slope = cut(hook_slope_plan, depth: 4.9 mm)
+  sketch hook_slope_side on yz(-24 mm) { slope = polygon([[hook_end + 0.5 mm, -16 mm], [hook_end + 0.5 mm, -12 mm], [hook_end - 4 mm, -12 mm], [hook_end, -16 mm]]) }
+  hook_slope_2 = cut(hook_slope_side, depth: 26 mm, from: -26 mm)
+  frame up = place(origin: [0, 0, 0], z: [0, 1, 0], x: [1, 0, 0])
+  frame at = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

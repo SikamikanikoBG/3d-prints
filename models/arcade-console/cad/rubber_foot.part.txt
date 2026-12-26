@@ -1,0 +1,12 @@
+partdown 3
+part "Rubber foot" {
+  material "Rubber" (density: 1200 kg/m3)
+  color "#3a3a3c"
+  bought
+  designation "Push-in rubber foot, 8 mm stem, 20 mm head, 10 mm high"
+  sketch head_plan on xy { head = circle(d: 20 mm) }
+  head = extrude(head_plan, 10 mm)
+  sketch stem_plan on xy { stem = circle(d: 7.8 mm) }
+  stem = extrude(stem_plan, 8 mm, down: true)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

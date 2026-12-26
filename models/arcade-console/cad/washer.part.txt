@@ -1,0 +1,11 @@
+partdown 3
+part "Joystick washer" {
+  material "ABS"
+  color "#1c1c1e"
+  bought
+  designation ""
+  // Comes with the joystick and hides the hole
+  sketch washer_plan on xy { disc = circle(d: 40 mm) - circle(d: 9.6 mm) }
+  washer = extrude(washer_plan, 1.5 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

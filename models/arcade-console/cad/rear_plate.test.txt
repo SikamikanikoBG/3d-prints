@@ -1,0 +1,59 @@
+{
+ "title": "Rear plate",
+ "format": "5.159",
+ "target": 2,
+ "maxDeflection": "6 mm",
+ "body": "tie_rear",
+ "inputs": [
+  "laptop.mass",
+  "tie_rear.neck",
+  "side_left.ledge_x"
+ ],
+ "partMaterial": "PETG",
+ "madeFor": {
+  "loads": "source=ddhtfmp2166136261;axis=z;parts=05s8d,2,0 30j39,1,0 3iv3f,2,0 3thur,1,0 4iv5w,2,0 689pk,1,0 a8zgb,4,0 dybfw,2,0 gp3ep,2,0 ky0c4,1,0 nemcp,1,0 nvdmf,2,0 o9etk,1,0 ojlhd,2,0 ptq6d,2,2 qqin7,2,0 r0wcs,1,1 rol4g,1,1 u266d,1,1 usome,2,0 zgv6h,2,0;ptq6d:contact=-118,118,-118,34,-34,118 205.7,406.1,205.7,205.7,406.1,406.1 -9.8,5,0,0,5,5;r0wcs:contact=-118,118,-118,118 205.7,406.1,205.7,205.7 -9.8,5,-9.8,5;rol4g:contact=-118,118,-118,118 205.7,406.1,205.7,406.1 -9.8,5,5,5;u266d:contact=-118,118,-38.6,38.6 205.7,406.1,404.4,406.1 -9.8,5,5,5;ptq6d:material=PETG;rol4g:material=ABS;laptop.mass @ laptop.mass:g1:2800 @ laptop.mass=2800;tie_rear.neck @ tie_rear.neck:mm1:32.5 @ tie_rear.neck=32.5;side_left.ledge_x @ side_left.ledge_x:mm1:176.9 @ side_left.ledge_x=176.9;ptq6d:layout=121000,157,0,288,39,236,200.4,14.8;rol4g:layout=135000,0,0,280.8,141.4,236,200.4,14.8;making=1af2wkz;weighed=k3fr8x,qhhciq;#=1m8l1r0",
+  "touches": "0=1;0:ptq6d=1;0:rol4g=0.34;1=1;1:ptq6d=1;1:rol4g=0.34;2=1;2:ptq6d=1;2:rol4g=1;3=1;3:ptq6d=1;3:rol4g=1",
+  "strength": "formed=",
+  "answer": "source=ddhtfmp2166136261;axis=z;solid=165994716;strength=3940316276;up=[0,0,1];asked=3781182859;seconds=11",
+  "edges": "4atf39=x -57~-57 -118~118 middle min0:-70 min1:-44,y 300~300 205.7~406.1 median min2:353.5 max3:230.7,z 5~5 5~5 near min:5 min:5|plate flat [-1,0,0] from [-70,230.7,1] to [-70,353.5,5] 0t7z-q1f6-100-1fsi-xcqf-@ljjp|plate flat [1,0,0] from [-44,230.7,1.5] to [-44,353.5,5] 0t7z-q1f6-100-2ef2-ays3-@ti89|plate concave [0,0,1] from [-80,353.5,1] to [-70,363.5,5] 0t7z-mo3t-63-f84l-wzr8-@da7y|plate concave [0,0,1] from [-80,220.7,1] to [-70,230.7,5] 0t7z-pefl-63-iwd4-4zyl-@2hhv;6ybmo6=x 57~57 -118~118 middle min0:70 min1:44,y 300~300 205.7~406.1 median min2:353.5 max3:230.7,z 5~5 5~5 near min:5 min:5|plate flat [1,0,0] from [70,230.7,1] to [70,353.5,5] 0t7z-uozq-100-7hjx-2ef2-@7wx7|plate flat [-1,0,0] from [44,230.7,1.5] to [44,353.5,5] 0t7z-uozq-100-xcqf-hob4-@s4fb|plate concave [0,0,1] from [70,353.5,1] to [80,363.5,5] 0t7z-wevg-63-hvlq-znk5-@ney0|plate concave [0,0,1] from [70,220.7,1] to [80,230.7,5] 0t7z-cvpg-63-o8k3-9do8-@17u1"
+ },
+ "partBox": [
+  [-118,205.7,-9.8],
+  [118,406.1,5]
+ ],
+ "partUp": [0,0,1],
+ "down": [0,0,-1],
+ "loadDuration": "360000 s",
+ "clamps": [
+  {
+   "name": "Left lip",
+   "faces": [
+    "bevels flat [-0.71,0,-0.71] from [-56,384,1] to [-52,401,5] 0t7z-lpm3-141-@nwe8"
+   ]
+  },
+  {
+   "name": "Right lip",
+   "faces": [
+    "bevels flat [0.71,0,-0.71] from [52,384,1] to [56,401,5] 0t7z-lpm3-141-@14x1"
+   ]
+  }
+ ],
+ "forces": [
+  {
+   "name": "Laptop, left",
+   "faces": [
+    "plate flat [0,0,1] from [-118,205.7,5] to [118,406.1,5] 0t7z-lpm3-51-@69vo"
+   ],
+   "spot": ["-57 mm","300 mm","5 mm"],
+   "force": [0,0,"-3 N"]
+  },
+  {
+   "name": "Laptop, right",
+   "faces": [
+    "plate flat [0,0,1] from [-118,205.7,5] to [118,406.1,5] 0t7z-lpm3-51-@69vo"
+   ],
+   "spot": ["57 mm","300 mm","5 mm"],
+   "force": [0,0,"-3 N"]
+  }
+ ]
+}

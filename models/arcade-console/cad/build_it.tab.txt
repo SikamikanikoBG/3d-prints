@@ -1,0 +1,422 @@
+{
+ "title": "Build it",
+ "about": "Print it, then slide it together",
+ "show": "build",
+ "format": "4.159",
+ "inputs": [
+  "550 mm <= front_left.width <= 570 mm",
+  "front_left.height = 78 mm"
+ ],
+ "buy": [
+  {
+   "name": "{material} filament",
+   "parts": [
+    "front.part",
+    "middle.part",
+    "side.part",
+    "tie.part",
+    "vent.part",
+    "lock.part",
+    "cover.part",
+    "hood_left.part",
+    "hood_right.part",
+    "fork.part"
+   ],
+   "note": "About {parts.mass as mass}. Get 3 kg of sage and a little orange",
+   "inputs": [
+    "material = PETG"
+   ]
+  },
+  {
+   "name": "Thin USB cables and a small USB hub",
+   "note": "Only if the laptop has too few ports"
+  }
+ ],
+ "tools": [
+  "Bambu Lab P2S",
+  "Ruler",
+  "Towel"
+ ],
+ "before": [
+  {
+   "title": "Check the old laptop",
+   "note": "Take the battery out and run it from the mains only. Don't use a swollen battery at all.\nPlay on the bare laptop for an hour, with its fan running and its vents clean."
+  },
+  {
+   "title": "Measure the kit and laptop",
+   "note": "Wait for the kit before printing the player modules.\nMeasure a button's thread, the joystick plate, its depth, and the laptop.\nChange those sizes in the model if they differ."
+  },
+  {
+   "title": "Print the joint test first",
+   "note": "Print the file joint_test.stl in PETG, with the settings you'll use for the rest.\nThe dovetail and the plate should slide by hand, without rattling.\nIf they jam, raise Sliding gap a side by 0.05 mm and test again.\nTry a button in each hole."
+  }
+ ],
+ "making": [
+  {
+   "parts": [
+    "front.part",
+    "middle.part",
+    "side.part"
+   ],
+   "inputs": [
+    "method = print"
+   ],
+   "steps": [
+    {
+     "title": "Print the five body modules",
+     "note": "Deck side down on textured PEI, one to a plate.\nNo supports. Add a 5 mm brim if a corner lifts.",
+     "do": {
+      "tool": "printer_3d"
+     }
+    }
+   ]
+  },
+  {
+   "parts": [
+    "hood_left.part",
+    "hood_right.part"
+   ],
+   "inputs": [
+    "method = print"
+   ],
+   "steps": [
+    {
+     "title": "Print the two hood halves",
+     "note": "They stand on their top edge.\nUse a 5 mm brim, and slow the outer wall.",
+     "do": {
+      "tool": "printer_3d"
+     }
+    }
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "title": "Lay the left module face down",
+   "note": "Work on a towel. Take the balls and washers off the joysticks first.",
+   "moves": [
+    {
+     "on": "front_left",
+     "up": "-z"
+    }
+   ]
+  },
+  {
+   "title": "Drop in the left joystick",
+   "note": "The long side of its plate runs front to back.",
+   "moves": [
+    {
+     "add": "stick_left",
+     "on": "front_left",
+     "from": "-z"
+    }
+   ]
+  },
+  {
+   "title": "Slide the fork under its plate",
+   "note": "Push from the button side until it stops.\nIf the joystick rattles, print the fork with a smaller Joystick play.",
+   "moves": [
+    {
+     "add": "fork_left",
+     "on": "front_left",
+     "from": "-z",
+     "slide": [
+      "73 mm",
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Fit the left buttons",
+   "note": "From outside. They also stop the fork sliding out.",
+   "moves": [
+    {
+     "add": "buttons_left",
+     "on": "front_left",
+     "from": "+z"
+    }
+   ]
+  },
+  {
+   "title": "Tilt in the left USB board",
+   "note": "Plug its wires in first.\nPut the back edge in first, then the front edge.",
+   "moves": [
+    {
+     "add": "board_left",
+     "on": "front_left",
+     "from": "-z"
+    }
+   ]
+  },
+  {
+   "title": "Do the same on the right",
+   "moves": [
+    {
+     "add": "front_right",
+     "on": "front_left",
+     "from": "+x"
+    },
+    {
+     "add": "stick_right",
+     "on": "front_right",
+     "from": "-z"
+    },
+    {
+     "add": "fork_right",
+     "on": "front_right",
+     "from": "-z",
+     "slide": [
+      "73 mm",
+      0,
+      0
+     ]
+    },
+    {
+     "add": "buttons_right",
+     "on": "front_right",
+     "from": "+z"
+    },
+    {
+     "add": "board_right",
+     "on": "front_right",
+     "from": "-z"
+    }
+   ]
+  },
+  {
+   "title": "Join them with the middle piece",
+   "note": "Its dovetails go into both modules.\nLead its four button wires out through the side notches.",
+   "moves": [
+    {
+     "add": "middle",
+     "on": "front_left",
+     "from": "-z"
+    },
+    {
+     "add": "start_buttons",
+     "on": "middle",
+     "from": "+z"
+    }
+   ]
+  },
+  {
+   "title": "Slide in the front tie plate",
+   "note": "From the laptop side toward the front.\nIt locks the middle piece in.",
+   "moves": [
+    {
+     "add": "tie_front",
+     "on": "front_left",
+     "from": "+y"
+    }
+   ]
+  },
+  {
+   "title": "Set out the side modules and vent",
+   "note": "Put them face down too, beside the front.\nThe vent goes into the two grooves.",
+   "moves": [
+    {
+     "add": "side_right",
+     "on": "side_left",
+     "from": "+x"
+    },
+    {
+     "add": "vent",
+     "on": "side_left",
+     "from": "-z"
+    }
+   ]
+  },
+  {
+   "title": "Slide in the rear tie plate",
+   "note": "From the open middle toward the back.\nIt holds both sides and the vent.",
+   "moves": [
+    {
+     "add": "tie_rear",
+     "on": "side_left",
+     "from": "-y"
+    }
+   ]
+  },
+  {
+   "title": "Slide a lock into each side",
+   "note": "From the front end, smooth face down. Push it back to the second click.\nIt has to sit back while you join the two halves.",
+   "moves": [
+    {
+     "add": "lock_left",
+     "on": "side_left",
+     "from": "-y"
+    },
+    {
+     "add": "lock_right",
+     "on": "side_right",
+     "from": "-y"
+    }
+   ]
+  },
+  {
+   "title": "Put in the speakers",
+   "note": "One behind each thick front wall.\nLead the cables to the laptop opening.",
+   "moves": [
+    {
+     "add": "speaker_left",
+     "on": "side_left",
+     "from": "-z"
+    },
+    {
+     "add": "speaker_right",
+     "on": "side_right",
+     "from": "-z"
+    }
+   ]
+  },
+  {
+   "title": "Set the back half on the front",
+   "note": "Lower both dovetails into the player modules, all the way down.\nLead the USB cables through the two windows.",
+   "moves": [
+    {
+     "add": "side_left",
+     "on": "front_left",
+     "from": "-z"
+    }
+   ]
+  },
+  {
+   "title": "Push both locks forward",
+   "note": "Use the bar at the end, until each one clicks.\nThey hold the two halves together, so check both.",
+   "show": [
+    "lock_left",
+    "lock_right"
+   ]
+  },
+  {
+   "title": "Press in the rubber feet",
+   "moves": [
+    {
+     "add": [
+      "foot_1",
+      "foot_2"
+     ],
+     "on": "front_left",
+     "from": "-z",
+     "by": "press",
+     "with": "hand"
+    },
+    {
+     "add": [
+      "foot_3",
+      "foot_4"
+     ],
+     "on": "side_left",
+     "from": "-z",
+     "by": "press",
+     "with": "hand"
+    }
+   ]
+  },
+  {
+   "title": "Turn it over, add the balls",
+   "note": "Put each washer over its shaft first.",
+   "moves": [
+    {
+     "add": "washer_left",
+     "on": "front_left",
+     "from": "+z",
+     "up": "+z"
+    },
+    {
+     "add": "ball_left",
+     "on": "stick_left",
+     "from": "+z",
+     "by": "screw",
+     "with": "hand"
+    },
+    {
+     "add": "washer_right",
+     "on": "front_right",
+     "from": "+z"
+    },
+    {
+     "add": "ball_right",
+     "on": "stick_right",
+     "from": "+z",
+     "by": "screw",
+     "with": "hand"
+    }
+   ]
+  },
+  {
+   "title": "Lower in the open laptop",
+   "note": "Tilt its front edge down about 17\u00b0, tuck it under the deck, then slide it forward as it goes flat.\nConnect both USB boards, the speakers and the mains cable.\nKeep the power brick outside the console.",
+   "moves": [
+    {
+     "add": [
+      "laptop",
+      "picture",
+      "words"
+     ],
+     "on": "side_left",
+     "from": "+z"
+    }
+   ]
+  },
+  {
+   "title": "Put on the keyboard covers",
+   "note": "Right one first. Lift them off any time for the keyboard and power button.",
+   "moves": [
+    {
+     "add": "cover_right",
+     "on": "side_right",
+     "from": "+z"
+    },
+    {
+     "add": "cover_left",
+     "on": "side_left",
+     "from": "+z"
+    }
+   ]
+  },
+  {
+   "title": "Slide the hood over the screen",
+   "note": "Left half first. The right half hooks onto it from above.",
+   "moves": [
+    {
+     "add": "hood_left",
+     "on": "laptop",
+     "from": [
+      0,
+      0.342,
+      0.94
+     ]
+    },
+    {
+     "add": "hood_right",
+     "on": "hood_left",
+     "from": [
+      0,
+      0.342,
+      0.94
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Watch the heat the first time",
+   "note": "Stay with it for the first hour of play, on a hard desk.\nStop if it shuts down, or a panel feels hot or soft. Then it needs a bigger vent or a fan.\nSwitch it off at the wall when nobody is using it."
+  },
+  {
+   "title": "To carry it or take it apart",
+   "note": "Unplug it and check that both locks have clicked forward.\nCarry it level with two hands under the sides, never by the hood.\nTo take it apart: hood, covers and laptop off, then turn it over.\nPull both locks back and lift the back half off. Everything else slides out in reverse."
+  }
+ ],
+ "flexible": [
+  "fork_left",
+  "fork_right",
+  "lock_left",
+  "lock_right",
+  "board_left",
+  "board_right",
+  "laptop"
+ ]
+}
