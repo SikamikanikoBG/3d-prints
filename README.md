@@ -7,6 +7,7 @@ plus the tools and the Claude Code skill used to design them.
 |---|---|---|
 | [Vader GPU holder](models/vader-gpu-holder/) | Vertical stand for a 4th GPU (ASUS ROG Strix RTX 3090) on a PCIe riser inside a Phanteks Enthoo Pro 2 Server | 1 plate, ~391 g PETG, ~9.5 h |
 | [Footrest](models/footrest/) | Under-desk footrest, two wedges with a shoe-like toe cap that hides your socks from the person across the desk | 2 plates, ~261 g PETG, ~9 h |
+| [Toilet paper spike](models/toilet-paper-spike/) | Wall-mounted vertical toilet paper holder for a tight niche, two screws 100 mm apart | 1 plate, ~65 g PETG, ~2.5 h |
 
 <p>
 <img src="models/vader-gpu-holder/images/v5_front.png" height="320">
